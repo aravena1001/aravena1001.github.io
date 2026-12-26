@@ -1,0 +1,17 @@
+{
+  "name": "Carreras a la chilena",
+  "short_name": "Carreras",
+  "description": "Registro de caballos, canchas y carreras a la chilena, con tiempos y comparación.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141A16",
+  "theme_color": "#2E6B3E",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

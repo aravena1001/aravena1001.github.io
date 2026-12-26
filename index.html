@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Registro de caballos</title>
+<meta name="claude:search" content="Libreta personal para carreras a la chilena. Registra caballos (dueño, corral, foto, comentarios), canchas (arena, tierra o pasto) y carreras con distancia, caballos participantes y orden de llegada. Se usa en el celular.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2E6B3E">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF0E9;--surf:#fff;--ink:#1D2A22;--mut:#5B675F;--line:#CDD3C6;--acc:#2E6B3E;--acc-ink:#fff;--danger:#A3321F;
+--arena:#E3C16F;--arena-t:#4A3A0B;--tierra:#9A6238;--tierra-t:#fff;--pasto:#5FA86B;--pasto-t:#0F2A16;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A16;--surf:#1E2721;--ink:#E7ECE4;--mut:#9AA89F;--line:#33403A;--acc:#6FBF82;--acc-ink:#0F1F15;--danger:#F08A78}}
+:root[data-theme="dark"]{--bg:#141A16;--surf:#1E2721;--ink:#E7ECE4;--mut:#9AA89F;--line:#33403A;--acc:#6FBF82;--acc-ink:#0F1F15;--danger:#F08A78}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 110px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:2.2rem;font-weight:800}
+.sub{color:var(--mut);margin:4px 0 18px}
+.bar{margin-bottom:18px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.tabs{margin-bottom:16px}
+.chip{font:600 .95rem "Source Sans 3",sans-serif;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surf);border:1.5px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ph{aspect-ratio:4/3;background:var(--line);display:grid;place-items:center;font-size:3rem}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.b h3{font-size:1.35rem;font-weight:800}
+.b p{margin:0;font-size:.95rem}
+.b p>.l{color:var(--mut);margin-right:6px}
+.tag{display:inline-block;font-weight:600;font-size:.85rem;padding:2px 10px;border-radius:99px;margin-left:4px}
+p>.tag:first-child{margin-left:0}
+.t-arena{background:var(--arena);color:var(--arena-t)}.t-tierra{background:var(--tierra);color:var(--tierra-t)}.t-pasto{background:var(--pasto);color:var(--pasto-t)}
+.com{color:var(--mut);font-style:italic;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.res{list-style:none;margin:0;padding:0}.res li{display:flex;gap:6px;padding:1px 0}.res b{color:var(--acc)}.res .t{margin-left:auto;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:48px 12px;border:1.5px dashed var(--line);border-radius:10px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--acc);color:var(--acc-ink);border:0;border-radius:99px;padding:14px 22px;font:800 1rem "Bricolage Grotesque",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+dialog{border:0;border-radius:12px;padding:0;width:min(520px,94vw);max-height:92vh;background:var(--surf);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+form{padding:18px;display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.95rem}
+textarea{min-height:90px;resize:vertical}
+.pv{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn{font:600 1rem "Source Sans 3",sans-serif;border-radius:8px;padding:11px 18px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+.btn.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.d{color:var(--danger);border-color:var(--danger);margin-left:auto}
+.note{background:var(--surf);border:1.5px solid var(--danger);color:var(--danger);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.ck{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;font-weight:400;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px}
+.ck input{width:auto;accent-color:var(--acc)}
+.ck .nm{flex:1}
+.ck small{color:var(--mut)}
+.ck select{width:auto;padding:5px 8px}
+.ck .tm{width:6.2em;padding:5px 8px}
+.ck .nn,.ck .nd{width:auto;flex:1;min-width:120px;padding:6px 8px}
+.ck .x{border:0;background:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
+.nuevo{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.cks{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.hint{color:var(--mut);margin:0;font-size:.95rem}
+.err{color:var(--danger);margin:0;font-weight:600}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.rk{background:var(--surf);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.rk .top{display:flex;align-items:baseline;gap:10px}
+.rk .pos{font:800 1.3rem "Bricolage Grotesque",sans-serif;color:var(--acc);min-width:1.8em}
+.rk .rn{font-weight:600;flex:1}
+.rk .tmv{font:800 1.3rem "Bricolage Grotesque",sans-serif}
+.rk small{color:var(--mut)}
+.bar2{height:8px;border-radius:99px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--acc);border-radius:99px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Carreras a la chilena</h1>
+  <p class="sub" id="count"></p>
+  <div id="warn"></div>
+  <div class="chips tabs" id="tabs">
+    <button class="chip" data-v="h" aria-pressed="true">Caballos</button>
+    <button class="chip" data-v="r" aria-pressed="false">Carreras</button>
+    <button class="chip" data-v="c" aria-pressed="false">Canchas</button>
+    <button class="chip" data-v="e" aria-pressed="false">Comparar</button>
+  </div>
+  <section id="vh">
+    <div class="bar"><input id="q" type="search" placeholder="Buscar por nombre, dueño o corral" aria-label="Buscar"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="vr" hidden><div class="grid" id="rgrid"></div></section>
+  <section id="vc" hidden><div class="grid" id="cgrid"></div></section>
+  <section id="ve" hidden>
+    <div class="ctl">
+      <label>Distancia <select id="edist"></select></label>
+      <label>Tipo de cancha <select id="etipo"><option value="">Todas</option><option value="arena">Arena</option><option value="tierra">Tierra</option><option value="pasto">Pasto</option></select></label>
+    </div>
+    <p class="hint" id="ehint"></p>
+    <div class="chips" id="ehs" style="margin:10px 0 16px"></div>
+    <div id="eout"></div>
+  </section>
+</div>
+<button class="fab" id="add">+ Nuevo caballo</button>
+
+<dialog id="dlg">
+  <form id="f">
+    <h2 id="dt">Nuevo caballo</h2>
+    <img class="pv" id="pv" alt="Foto del caballo">
+    <label>Foto <input type="file" id="foto" accept="image/*"></label>
+    <label>Nombre del caballo <input id="nombre" required></label>
+    <label>Dueño <input id="dueno"></label>
+    <label>Corral <input id="corral"></label>
+    <label>Comentario <textarea id="com"></textarea></label>
+    <div class="row">
+      <button type="submit" class="btn p">Guardar caballo</button>
+      <button type="button" class="btn" id="cancel">Cancelar</button>
+      <button type="button" class="btn d" id="del" hidden>Eliminar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cdlg">
+  <form id="cf">
+    <h2 id="ct">Nueva cancha</h2>
+    <label>Nombre de la cancha <input id="cnombre" required></label>
+    <label>Tipo de cancha
+      <select id="ctipo"><option value="">Sin indicar</option><option value="arena">Arena</option><option value="tierra">Tierra</option><option value="pasto">Pasto</option></select>
+    </label>
+    <p class="hint" id="chint"></p>
+    <div class="row">
+      <button type="submit" class="btn p">Guardar cancha</button>
+      <button type="button" class="btn" id="ccancel">Cancelar</button>
+      <button type="button" class="btn d" id="cdel" hidden>Eliminar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="rdlg">
+  <form id="rf">
+    <h2 id="rt">Nueva carrera</h2>
+    <label>Fecha <input type="date" id="rfecha"></label>
+    <label>Cancha <select id="rcancha"></select></label>
+    <p class="hint" id="rhint"></p>
+    <div id="rnc" hidden><label>Nombre de la cancha nueva <input id="rcn"></label><label style="margin-top:12px">Tipo de cancha <select id="rct"><option value="">Sin indicar</option><option value="arena">Arena</option><option value="tierra">Tierra</option><option value="pasto">Pasto</option></select></label></div>
+    <label>Distancia <select id="rdist"></select></label>
+    <input type="number" id="rotra" min="50" max="3000" placeholder="Distancia en metros" aria-label="Distancia en metros" hidden>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Caballos que corrieron, puesto y tiempo</legend><p class="hint" style="margin-bottom:8px">El tiempo va en formato ss:ms, por ejemplo 18:45.</p><div class="cks" id="rhs"></div><p class="hint" id="rhh"></p><div class="nuevo" id="rnew"></div><div class="row"><button type="button" class="btn" id="raddh">+ Agregar caballo nuevo</button></div></fieldset>
+    <p class="err" id="rerr"></p>
+    <div class="row">
+      <button type="submit" class="btn p">Guardar carrera</button>
+      <button type="button" class="btn" id="rcancel">Cancelar</button>
+      <button type="button" class="btn d" id="rdel" hidden>Eliminar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L={h:[],r:[],c:[]};
+let db=null,view='h',editId=null,foto='',armed=false;
+const DIST=[200,250,300,350,400,450,500,550,600];
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const tagH=t=>t?`<span class="tag t-${t}">${cap(t)}</span>`:'';
+const cn=id=>L.c.find(c=>c.id===id);
+const empty=t=>`<div class="empty" style="grid-column:1/-1">${t}</div>`;
+const fmtF=f=>{if(!f)return'';const p=f.split('-');return p[2]+'-'+p[1]+'-'+p[0]};
+const hoy=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const warn=m=>{$('warn').innerHTML='<div class="note">'+esc(m)+'</div>'};
+
+function openDB(){return new Promise((res,rej)=>{try{const r=indexedDB.open('caballos',3);r.onupgradeneeded=()=>{['h','r','c'].forEach(n=>{if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:'id'})})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+function tx(mode,fn,st){return new Promise((res,rej)=>{try{const t=db.transaction(st,mode);const r=fn(t.objectStore(st));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}catch(e){rej(e)}})}
+async function put(st,o){
+  try{if(db)await tx('readwrite',s=>s.put(o),st)}catch(e){warn('No se pudo guardar. Si agregaste una foto, prueba con una más pequeña.')}
+  const i=L[st].findIndex(x=>x.id===o.id);if(i>=0)L[st][i]=o;else L[st].push(o);
+}
+async function del(st,id){try{if(db)await tx('readwrite',s=>s.delete(id),st)}catch(e){}L[st]=L[st].filter(x=>x.id!==id)}
+
+async function migrate(){
+  const k=s=>String(s||'').trim().toLowerCase();
+  const add=async(n,t)=>{let c=L.c.find(x=>k(x.nombre)===k(n));
+    if(!c){c={id:'c'+Date.now()+Math.random().toString(36).slice(2,6),nombre:String(n).trim(),tipo:t||''};await put('c',c)}
+    else if(!c.tipo&&t){c.tipo=t;await put('c',c)}return c};
+  for(const h of L.h){if('cancha' in h||'tipo' in h){if(k(h.cancha))await add(h.cancha,h.tipo);delete h.cancha;delete h.tipo;await put('h',h)}}
+  for(const r of L.r){if(!r.canchaId&&k(r.cancha)){const c=await add(r.cancha,'');r.canchaId=c.id;await put('r',r)}}
+}
+async function init(){
+  try{db=await openDB();for(const s of ['h','r','c'])L[s]=await tx('readonly',o=>o.getAll(),s)||[];await migrate()}
+  catch(e){if(!db)warn('Este navegador no permite guardar datos. Lo que agregues se perderá al cerrar la página.')}
+  render();
+}
+
+function render(){
+  const lab={h:['caballo','caballos','registrado','registrados'],r:['carrera','carreras','registrada','registradas'],c:['cancha','canchas','registrada','registradas']}[view];
+  if(view==='e')$('count').textContent='Compara caballos por tiempo, aunque no hayan corrido juntos';
+  else{const n=L[view].length;$('count').textContent=n+' '+(n===1?lab[0]+' '+lab[2]:lab[1]+' '+lab[3])}
+  rH();rR();rC();rE();
+}
+function rH(){
+  const q=$('q').value.trim().toLowerCase();
+  const l=L.h.filter(h=>!q||[h.nombre,h.dueno,h.corral].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  $('grid').innerHTML=l.length?l.map(h=>`<button class="card" data-id="${h.id}">
+    <div class="ph">${h.foto?`<img src="${h.foto}" alt="Foto de ${esc(h.nombre)}">`:'🐎'}</div>
+    <div class="b"><h3>${esc(h.nombre)}</h3>
+    ${h.dueno?`<p><span class="l">Dueño</span>${esc(h.dueno)}</p>`:''}
+    ${h.corral?`<p><span class="l">Corral</span>${esc(h.corral)}</p>`:''}
+    ${h.com?`<p class="com">${esc(h.com)}</p>`:''}</div></button>`).join(''):empty(L.h.length?'Ningún caballo coincide con la búsqueda.':'Aún no hay caballos. Toca “Nuevo caballo” para agregar el primero.');
+}
+function rC(){
+  const l=[...L.c].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  $('cgrid').innerHTML=l.length?l.map(c=>{const n=L.r.filter(r=>r.canchaId===c.id).length;
+    return `<button class="card" data-id="${c.id}"><div class="b"><h3>${esc(c.nombre)}</h3>
+    <p>${c.tipo?tagH(c.tipo):'<span class="l">Tipo sin indicar</span>'}</p>
+    <p><span class="l">Carreras</span>${n}</p></div></button>`}).join(''):empty('Aún no hay canchas. Toca “Nueva cancha” para agregar la primera.');
+}
+function rR(){
+  const l=[...L.r].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||b.id.localeCompare(a.id));
+  $('rgrid').innerHTML=l.length?l.map(r=>{
+    const c=cn(r.canchaId),res=r.res||{},tm=r.tm||{};
+    const hs=r.caballos.map(id=>L.h.find(h=>h.id===id)).filter(Boolean);
+    hs.sort((a,b)=>(res[a.id]||99)-(res[b.id]||99)||a.nombre.localeCompare(b.nombre,'es'));
+    const any=hs.some(h=>res[h.id]||tm[h.id]);
+    return `<button class="card" data-id="${r.id}"><div class="b"><h3>${r.dist} m</h3>
+    <p><span class="l">Cancha</span>${esc(c?c.nombre:r.cancha)}${c?tagH(c.tipo):''}</p>
+    ${r.fecha?`<p><span class="l">Fecha</span>${fmtF(r.fecha)}</p>`:''}
+    <p><span class="l">${any?'Llegada':'Caballos'}</span></p>
+    <ol class="res">${hs.map(h=>`<li>${res[h.id]?`<b>${res[h.id]}°</b>`:''}<span>${esc(h.nombre)}</span>${tm[h.id]?`<span class="t">${esc(tm[h.id])}</span>`:''}</li>`).join('')}</ol></div></button>`}).join(''):empty('Aún no hay carreras. Toca “Nueva carrera” para registrar la primera.');
+}
+
+function twoTap(btn,fn){btn.addEventListener('click',()=>{if(!armed){armed=true;btn.textContent='Toca de nuevo para eliminar';return}fn()})}
+function resetDel(b,show){armed=false;b.hidden=!show;b.textContent='Eliminar'}
+
+/* Caballos */
+function setFoto(src){foto=src||'';const p=$('pv');p.src=foto;p.style.display=foto?'block':'none'}
+function openH(h){
+  editId=h?h.id:null;$('dt').textContent=h?'Editar caballo':'Nuevo caballo';
+  $('nombre').value=h?h.nombre:'';$('dueno').value=h?h.dueno:'';$('corral').value=h?h.corral:'';$('com').value=h?h.com:'';
+  $('foto').value='';setFoto(h?h.foto:'');resetDel($('del'),!!h);$('dlg').showModal();
+}
+$('foto').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,800/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);setFoto(c.toDataURL('image/jpeg',.8))};
+    im.src=rd.result};
+  rd.readAsDataURL(f);
+});
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const h={id:editId||String(Date.now()),nombre:$('nombre').value.trim(),dueno:$('dueno').value.trim(),corral:$('corral').value.trim(),com:$('com').value.trim(),foto};
+  if(!h.nombre)return;
+  await put('h',h);$('dlg').close();render();
+});
+twoTap($('del'),async()=>{await del('h',editId);$('dlg').close();render()});
+$('cancel').addEventListener('click',()=>$('dlg').close());
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openH(L.h.find(h=>h.id===c.dataset.id))});
+$('q').addEventListener('input',rH);
+
+/* Canchas */
+function openC(c){
+  editId=c?c.id:null;$('ct').textContent=c?'Editar cancha':'Nueva cancha';
+  $('cnombre').value=c?c.nombre:'';$('ctipo').value=c?c.tipo:'';
+  const n=c?L.r.filter(r=>r.canchaId===c.id).length:0;
+  $('chint').textContent=n?`Esta cancha está en ${n} ${n===1?'carrera':'carreras'}. Si la eliminas, esas carreras conservarán su nombre.`:'';
+  resetDel($('cdel'),!!c);$('cdlg').showModal();
+}
+$('cf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const c={id:editId||'c'+Date.now(),nombre:$('cnombre').value.trim(),tipo:$('ctipo').value};
+  if(!c.nombre)return;
+  await put('c',c);
+  for(const r of L.r){if(r.canchaId===c.id&&r.cancha!==c.nombre){r.cancha=c.nombre;await put('r',r)}}
+  $('cdlg').close();render();
+});
+twoTap($('cdel'),async()=>{await del('c',editId);$('cdlg').close();render()});
+$('ccancel').addEventListener('click',()=>$('cdlg').close());
+$('cgrid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openC(cn(c.dataset.id))});
+
+/* Carreras */
+function syncPos(){
+  const rows=[...document.querySelectorAll('#rhs .ck,#rnew .ck')];
+  const on=r=>{const cb=r.querySelector('input[type=checkbox]');return cb?cb.checked:!!r.querySelector('.nn').value.trim()};
+  const n=rows.filter(on).length;
+  rows.forEach(r=>{const s=r.querySelector('select'),tmi=r.querySelector('.tm');
+    const want=s.dataset.v!==undefined?s.dataset.v:s.value;delete s.dataset.v;
+    const v=Math.min(parseInt(want)||0,n);
+    s.innerHTML='<option value="">Puesto</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}°</option>`).join('');
+    s.value=v?String(v):'';s.hidden=tmi.hidden=!on(r)});
+}
+function openR(r){
+  editId=r?r.id:null;$('rt').textContent=r?'Editar carrera':'Nueva carrera';
+  const cs=[...L.c].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  $('rcancha').innerHTML='<option value="">Elige una cancha</option>'+cs.map(c=>`<option value="${c.id}">${esc(c.nombre)}${c.tipo?' ('+cap(c.tipo)+')':''}</option>`).join('')+'<option value="__n">+ Agregar cancha nueva…</option>';
+  $('rcancha').value=r&&cn(r.canchaId)?r.canchaId:'';
+  $('rhint').textContent='';$('rnc').hidden=true;$('rcn').value='';$('rct').value='';
+  const d=r?r.dist:null,std=DIST.includes(d);
+  $('rdist').innerHTML='<option value="">Elige la distancia</option>'+DIST.map(x=>`<option value="${x}">${x} m</option>`).join('')+'<option value="otra">Otra distancia</option>';
+  $('rdist').value=r?(std?String(d):'otra'):'';
+  $('rotra').value=r&&!std?d:'';$('rotra').hidden=$('rdist').value!=='otra';
+  $('rfecha').value=r?r.fecha:hoy();
+  const sel=r?r.caballos:[],res=r&&r.res||{},tms=r&&r.tm||{};
+  $('rhs').innerHTML=L.h.length?[...L.h].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')).map(h=>`<label class="ck"><input type="checkbox" value="${h.id}"${sel.includes(h.id)?' checked':''}><span class="nm">${esc(h.nombre)}</span>${h.dueno?`<small>${esc(h.dueno)}</small>`:''}<select data-v="${res[h.id]||''}" aria-label="Puesto de llegada de ${esc(h.nombre)}" hidden></select><input class="tm" value="${esc(tms[h.id]||'')}" placeholder="ss:ms" inputmode="decimal" aria-label="Tiempo de ${esc(h.nombre)}" hidden></label>`).join(''):'';$('rhh').textContent=L.h.length?'':'Aún no hay caballos guardados. Agrega uno nuevo con el botón de abajo.';$('rnew').innerHTML='';
+  syncPos();$('rerr').textContent='';resetDel($('rdel'),!!r);$('rdlg').showModal();
+}
+function fmtTm(e){
+  if(e.inputType&&e.inputType.startsWith('delete'))return;
+  const el=e.target;let v=el.value.replace(/[^\d:.,]/g,'').replace(/[.,]/g,':');
+  const i=v.indexOf(':');if(i>=0)v=v.slice(0,i+1)+v.slice(i+1).replace(/:/g,'');
+  if(/^\d{2}$/.test(v))v+=':';
+  el.value=v;
+}
+function autoPos(){
+  const t=[...document.querySelectorAll('#rhs .ck,#rnew .ck')].filter(r=>{const cb=r.querySelector('input[type=checkbox]');return cb?cb.checked:!!r.querySelector('.nn').value.trim()})
+    .map(r=>({r,s:secs(r.querySelector('.tm').value.trim())})).filter(x=>x.s!==null);
+  t.forEach(x=>{x.r.querySelector('select').value=String(1+t.filter(y=>y.s<x.s).length)});
+}
+const onTm=e=>{if(e.target.classList.contains('tm')){fmtTm(e);autoPos()}};
+$('rhs').addEventListener('change',e=>{syncPos();if(e.target.type==='checkbox')autoPos()});
+$('rhs').addEventListener('input',onTm);
+$('rnew').addEventListener('change',syncPos);
+$('rnew').addEventListener('input',e=>{if(e.target.classList.contains('nn')){syncPos();autoPos()}else onTm(e)});
+$('rnew').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){x.closest('.ck').remove();syncPos();autoPos()}});
+$('rcancha').addEventListener('change',()=>{$('rnc').hidden=$('rcancha').value!=='__n'});
+$('raddh').addEventListener('click',()=>{
+  const d=document.createElement('div');d.className='ck';
+  d.innerHTML='<input class="nn" placeholder="Nombre del caballo nuevo" aria-label="Nombre del caballo nuevo"><input class="nd" placeholder="Dueño (opcional)" aria-label="Dueño"><select hidden aria-label="Puesto de llegada"></select><input class="tm" placeholder="ss:ms" inputmode="decimal" aria-label="Tiempo" hidden><button type="button" class="x" aria-label="Quitar este caballo">✕</button>';
+  $('rnew').appendChild(d);syncPos();d.querySelector('.nn').focus();
+});
+$('rdist').addEventListener('change',()=>{$('rotra').hidden=$('rdist').value!=='otra'});
+$('rf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const tmv=v=>{v=v.trim();return !v?'':/^\d{1,3}([:.,]\d{1,4})?$/.test(v)?v.replace(/[.,]/,':'):null};
+  const part=[];
+  document.querySelectorAll('#rhs .ck').forEach(x=>{const cb=x.querySelector('input[type=checkbox]');if(!cb.checked)return;
+    part.push({id:cb.value,nom:x.querySelector('.nm').textContent,pos:parseInt(x.querySelector('select').value)||0,t:tmv(x.querySelector('.tm').value)})});
+  document.querySelectorAll('#rnew .ck').forEach(x=>{const n=x.querySelector('.nn').value.trim();if(!n)return;
+    part.push({nuevo:true,nom:n,dueno:x.querySelector('.nd').value.trim(),pos:parseInt(x.querySelector('select').value)||0,t:tmv(x.querySelector('.tm').value)})});
+  const bt=part.find(p=>p.t===null);
+  const dist=parseInt($('rdist').value==='otra'?$('rotra').value:$('rdist').value,10);
+  const nc=$('rcancha').value==='__n',ncn=$('rcn').value.trim();
+  const err=!$('rcancha').value?'Elige una cancha.':nc&&!ncn?'Escribe el nombre de la cancha nueva.':!dist||dist<50?'Elige la distancia.':!part.length?'Marca al menos un caballo.':bt?'El tiempo de '+bt.nom+' debe tener el formato ss:ms, por ejemplo 18:45.':'';
+  if(err){$('rerr').textContent=err;return}
+  let cid=$('rcancha').value;
+  if(nc){let c=L.c.find(x=>x.nombre.toLowerCase()===ncn.toLowerCase());if(!c){c={id:'c'+Date.now(),nombre:ncn,tipo:$('rct').value};await put('c',c)}cid=c.id}
+  let k=0;
+  for(const p of part){if(p.nuevo){const h={id:String(Date.now()+k++),nombre:p.nom,dueno:p.dueno,corral:'',com:'',foto:''};await put('h',h);p.id=h.id}}
+  const res={},tm={};part.forEach(p=>{if(p.pos)res[p.id]=p.pos;if(p.t)tm[p.id]=p.t});
+  await put('r',{id:editId||String(Date.now()+k),fecha:$('rfecha').value,canchaId:cid,cancha:cn(cid).nombre,dist,caballos:part.map(p=>p.id),res,tm});
+  $('rdlg').close();render();
+});
+twoTap($('rdel'),async()=>{await del('r',editId);$('rdlg').close();render()});
+$('rcancel').addEventListener('click',()=>$('rdlg').close());
+$('rgrid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openR(L.r.find(r=>r.id===c.dataset.id))});
+
+/* Comparar */
+const inc=new Set();
+const secs=t=>{const m=/^(\d{1,3})(?::(\d{1,4}))?$/.exec(t||'');return m?parseFloat(m[1]+'.'+(m[2]||'0')):null};
+const fmtT=s=>{const c=Math.round(s*100);return Math.floor(c/100)+':'+String(c%100).padStart(2,'0')};
+function entries(){const a=[];
+  for(const r of L.r){const tp=(cn(r.canchaId)||{}).tipo||'';
+    for(const id of r.caballos){const h=L.h.find(x=>x.id===id),t=(r.tm||{})[id],s=secs(t);
+      if(h&&s!==null)a.push({h,r,tp,s,t,pos:(r.res||{})[id]||0,dist:r.dist})}}
+  return a}
+function rE(){
+  const all=entries(),out=$('eout');
+  const ds=[...new Set(all.map(e=>e.dist))].sort((a,b)=>a-b);
+  if(!ds.length){$('edist').innerHTML='';$('ehs').innerHTML='';$('ehint').textContent='';out.innerHTML=empty('Aún no hay tiempos anotados. Registra carreras con el tiempo de cada caballo para poder compararlos.');return}
+  let d=parseInt($('edist').value);
+  if(!ds.includes(d))d=ds.map(x=>[x,all.filter(e=>e.dist===x).length]).sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0][0];
+  $('edist').innerHTML=ds.map(x=>`<option value="${x}">${x} m</option>`).join('');$('edist').value=String(d);
+  const tp=$('etipo').value,f=all.filter(e=>e.dist===d&&(!tp||e.tp===tp));
+  const hs=[...new Map(f.map(e=>[e.h.id,e.h])).values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  $('ehs').innerHTML=hs.map(h=>`<button class="chip" data-id="${h.id}" aria-pressed="${inc.has(h.id)}">${esc(h.nombre)}</button>`).join('');
+  $('ehint').textContent=hs.length?'Toca los caballos que quieres comparar. Solo cuentan las carreras con tiempo anotado.':'Ningún caballo tiene tiempo anotado con estos filtros.';
+  const rows=hs.filter(h=>inc.has(h.id)).map(h=>{const es=f.filter(e=>e.h.id===h.id);
+    return{h,es,b:es.reduce((a,e)=>e.s<a.s?e:a),avg:es.reduce((a,e)=>a+e.s,0)/es.length,w:es.filter(e=>e.pos===1).length}}).sort((a,b)=>a.b.s-b.b.s);
+  if(!rows.length){out.innerHTML=hs.length?empty('Elige los caballos que quieres comparar.'):'';return}
+  const best=rows[0].b.s,worst=rows[rows.length-1].b.s;
+  out.innerHTML=rows.map((x,i)=>{
+    const w=rows.length>1?100-70*(x.b.s-best)/((worst-best)||1):100;
+    const dif=i?'+'+(x.b.s-best).toFixed(2).replace('.',',')+' s':'Más rápido';
+    const c=cn(x.b.r.canchaId),n=x.es.length;
+    return `<div class="rk"><div class="top"><span class="pos">${i+1}°</span><span class="rn">${esc(x.h.nombre)}${x.h.dueno?` <small>${esc(x.h.dueno)}</small>`:''}</span><span class="tmv">${esc(x.b.t)}</span></div>
+    <div class="bar2"><i style="width:${w}%"></i></div>
+    <small>${dif} · Promedio ${fmtT(x.avg)} · ${n} ${n===1?'carrera':'carreras'} con tiempo · ${x.w} ${x.w===1?'victoria':'victorias'}</small><br>
+    <small>Mejor marca en ${esc(c?c.nombre:x.b.r.cancha)}${c&&c.tipo?' ('+c.tipo+')':''}${x.b.r.fecha?', '+fmtF(x.b.r.fecha):''}</small></div>`}).join('');
+}
+$('edist').addEventListener('change',rE);
+$('etipo').addEventListener('change',rE);
+$('ehs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const id=b.dataset.id;inc.has(id)?inc.delete(id):inc.add(id);rE()});
+
+/* Navegación */
+$('add').addEventListener('click',()=>({h:openH,r:openR,c:openC})[view](null));
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;view=b.dataset.v;
+  $('tabs').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  ['h','r','c','e'].forEach(v=>{$('v'+v).hidden=view!==v});
+  $('add').hidden=view==='e';
+  if(view!=='e')$('add').textContent={h:'+ Nuevo caballo',r:'+ Nueva carrera',c:'+ Nueva cancha'}[view];render();
+});
+init();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
